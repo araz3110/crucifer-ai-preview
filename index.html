@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crucifer AI Technologies — Live HTML Preview</title>
+
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --ink: #07111f;
+      --muted: #526376;
+      --line: #cfd9e6;
+      --blue: #1A479C;
+      --cyan: #20B0E7;
+      --orange: #F2793C;
+      --gold: #C9A24B;
+      --dark: #07111f;
+      --shadow: 0 24px 70px rgba(12, 30, 55, .13);
+      --radius: 28px;
+      --max: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #ffffff 0, #f6f8fc 42%, #e8eef6 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        linear-gradient(rgba(26, 71, 156, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 71, 156, .06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(#000, transparent 86%);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: auto;
+      padding: 0 28px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 248, 252, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201, 214, 227, .78);
+    }
+
+    .nav {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .logo {
+      width: 245px;
+      height: auto;
+      display: block;
+    }
+
+    .links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #243246;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--orange), #d95f26);
+      color: #fff;
+      box-shadow: 0 18px 38px rgba(242, 121, 60, .25);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--blue);
+      border-color: #b7cce0;
+      box-shadow: 0 12px 30px rgba(12, 30, 55, .08);
+    }
+
+    .hero {
+      padding: 74px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-family: monospace;
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 82px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      font-weight: 900;
+      max-width: 780px;
+    }
+
+    h1 .grad {
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #40566d;
+      max-width: 650px;
+      margin: 24px 0 34px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      position: relative;
+      border: 1px solid rgba(26, 71, 156, .18);
+      border-radius: 34px;
+      min-height: 520px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #ffffff, #eef5fb);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 54% 46%, rgba(32, 176, 231, .22), transparent 23%),
+        radial-gradient(circle at 65% 28%, rgba(242, 121, 60, .18), transparent 14%),
+        conic-gradient(from 220deg, rgba(26, 71, 156, .25), rgba(32, 176, 231, .04), rgba(201, 162, 75, .18), rgba(26, 71, 156, .25));
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .core {
+      position: absolute;
+      inset: 82px;
+      border: 1px solid rgba(26, 71, 156, .22);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: inset 0 0 50px rgba(26, 71, 156, .08);
+    }
+
+    .core::before,
+    .core::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(26, 71, 156, .25);
+    }
+
+    .core::before { inset: 34px; }
+    .core::after { inset: 78px; }
+
+    .core img {
+      width: 230px;
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .node {
+      position: absolute;
+      background: rgba(255, 255, 255, .95);
+      border: 1px solid rgba(26, 71, 156, .18);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 18px 40px rgba(12, 30, 55, .12);
+      font-weight: 900;
+      z-index: 3;
+    }
+
+    .node small {
+      display: block;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .n1 { top: 34px; left: 38px; color: var(--blue); }
+    .n2 { right: 28px; top: 208px; color: var(--orange); }
+    .n3 { left: 60px; bottom: 38px; color: #087994; }
+
+    .signal {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .sig {
+      background: #fff;
+      border: 1px solid rgba(201, 214, 227, .95);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(12, 30, 55, .06);
+    }
+
+    .sig b {
+      display: block;
+      color: var(--blue);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 4px;
+    }
+
+    .sig span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 70px 0;
+    }
+
+    .head {
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: -.045em;
+      margin: 12px 0;
+      color: #101b2b;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(201, 214, 227, .95);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fly {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    .fly svg {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid rgba(201, 214, 227, .96);
+      border-radius: 26px;
+      padding: 26px;
+      min-height: 310px;
+      box-shadow: 0 16px 44px rgba(12, 30, 55, .08);
+    }
+
+    .card .label {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .blue { color: var(--blue); }
+    .orange { color: var(--orange); }
+    .cyan { color: #0983a3; }
+
+    .card h3 {
+      font-size: 25px;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .check {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+      color: #27384a;
+      font-size: 14px;
+    }
+
+    .check span::before {
+      content: "◆";
+      font-size: 10px;
+      color: var(--orange);
+      margin-right: 9px;
+    }
+
+    .raise {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+    }
+
+    .side {
+      background: #0b1728;
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .side b {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #8eddf5;
+    }
+
+    .side a {
+      display: block;
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      color: #d7e8f7;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .metric {
+      background: #f7fafc;
+      border: 1px solid #dce7f1;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      font-size: 32px;
+      color: var(--blue);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      margin-top: 48px;
+      background: #07111f;
+      color: #dce7f1;
+      padding: 46px 0 26px;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .foot-logo {
+      width: 220px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+
+    .foot h4 {
+      font-family: monospace;
+      font-size: 11px;
+      color: #8eddf5;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .foot a,
+    .foot p {
+      display: block;
+      color: #9fb2c6;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .legal {
+      border-top: 1px solid rgba(255, 255, 255, .11);
+      margin-top: 28px;
+      padding-top: 18px;
+      color: #74879b;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:900px) {
+      .links { display: none; }
+      .hero-grid,
+      .matrix,
+      .raise,
+      .foot-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .signal,
+      .pillars,
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-card { min-height: 430px; }
+      .core { inset: 60px; }
+    }
+
+    @media(max-width:560px) {
+      .signal,
+      .pillars,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .logo { width: 210px; }
+      h1 { font-size: 44px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <img class="logo" src="logo.svg" alt="Crucifer AI Technologies official logo">
+      <nav class="links">
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#academy">Academy</a>
+        <a href="#raise">RAISE</a>
+        <a href="#paws">PAWS Engine</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#careers">Careers</a>
+        <a class="btn secondary" href="#contact">Contact Executive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Enterprise Intelligence Infrastructure</div>
+          <h1>Redefining Human Potential Through <span class="grad">Intelligent Automation.</span></h1>
+          <p class="lead">Crucifer AI Technologies builds proprietary enterprise intelligence infrastructure that amplifies human mastery, accelerates outcomes, and scales across industries and nations.</p>
+
+          <div class="actions">
+            <a class="btn primary" href="#ecosystem">Explore the Ecosystem →</a>
+            <a class="btn secondary" href="#raise">Request Strategic Audit</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="core">
+            <img src="logo.svg" alt="Crucifer AI Technologies official logo">
+          </div>
+          <div class="node n1">Academy<small>Human Capital Engine</small></div>
+          <div class="node n2">RAISE<small>Enterprise AI Solutions</small></div>
+          <div class="node n3">PAWS Engine<small>Proprietary R&D</small></div>
+        </div>
+      </div>
+
+      <div class="wrap signal">
+        <div class="sig"><b>Dubai HQ</b><span>Global Vision. Regional Leadership.</span></div>
+        <div class="sig"><b>Enterprise AI Infrastructure</b><span>Built for Scale. Engineered for Sovereignty.</span></div>
+        <div class="sig"><b>Proprietary R&D</b><span>Patented Systems. Defensible Advantage.</span></div>
+        <div class="sig"><b>Global Deployment</b><span>Multi-Market. Mission Critical.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="wrap">
+        <div class="head">
+          <div class="kicker">The Crucifer Ecosystem</div>
+          <h2>An Integrated Flywheel of Intelligence and Impact.</h2>
+          <p class="sub">Three proprietary engines. One unified mission — to engineer human mastery and enterprise dominance.</p>
+        </div>
+
+        <div class="matrix">
+          <div class="panel fly">
+            <svg viewBox="0 0 600 420" role="img" aria-label="Crucifer AI ecosystem flywheel">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop stop-color="#1A479C"/>
+                  <stop offset=".5" stop-color="#20B0E7"/>
+                  <stop offset="1" stop-color="#F2793C"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="300" cy="210" r="152" fill="none" stroke="#c9d6e3" stroke-width="1"/>
+              <circle cx="300" cy="210" r="112" fill="none" stroke="#9db7d0" stroke-dasharray="6 10"/>
+              <circle cx="300" cy="210" r="62" fill="#fff" stroke="#1A479C"/>
+              <text x="300" y="198" text-anchor="middle" font-size="22" font-weight="800" fill="#1A479C">CRUCIFER</text>
+              <text x="300" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#20B0E7">AI TECHNOLOGIES</text>
+
+              <path d="M300 85 L160 290 L440 290 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+
+              <circle cx="300" cy="78" r="48" fill="#fff" stroke="#1A479C"/>
+              <text x="300" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#1A479C">ACADEMY</text>
+              <text x="300" y="94" text-anchor="middle" font-size="10" fill="#526376">Human Mastery</text>
+
+              <circle cx="145" cy="300" r="48" fill="#fff" stroke="#F2793C"/>
+              <text x="145" y="296" text-anchor="middle" font-size="18" font-weight="800" fill="#F2793C">RAISE</text>
+              <text x="145" y="316" text-anchor="middle" font-size="10" fill="#526376">Enterprise Value</text>
+
+              <circle cx="455" cy="300" r="48" fill="#fff" stroke="#20B0E7"/>
+              <text x="455" y="296" text-anchor="middle" font-size="18" font-weight="800" fill="#0983a3">PAWS</text>
+              <text x="455" y="316" text-anchor="middle" font-size="10" fill="#526376">Proprietary R&D</text>
+            </svg>
+          </div>
+
+          <div class="panel">
+            <div class="kicker">Strategic Architecture</div>
+            <h2>One parent nucleus. Three specialized engines.</h2>
+            <p class="sub">The parent brand operates as the architectural engine of the ecosystem, while Academy, RAISE, and PAWS function as specialized extensions of the same enterprise intelligence structure.</p>
+
+            <div class="signal" style="grid-template-columns:1fr 1fr;margin-top:24px">
+              <div class="sig"><b>Institutional Rigor</b><span>Elite human capital systems.</span></div>
+              <div class="sig"><b>Ascending Scale</b><span>ROI-driven enterprise systems.</span></div>
+              <div class="sig"><b>Digital Volume</b><span>R&D and autonomous engines.</span></div>
+              <div class="sig"><b>Sovereign Tech</b><span>Global deployment architecture.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap pillars">
+        <article class="card" id="academy">
+          <div class="label blue">Crucifer Academy</div>
+          <h3>Human Mastery Engine</h3>
+          <p>Elite, selective, rigorous, and institutional — an academy designed to create serious human capital for an AI-driven future.</p>
+          <div class="check">
+            <span>Admissions crucible</span>
+            <span>Gated curriculum progression</span>
+            <span>Corporate talent pipeline</span>
+          </div>
+        </article>
+
+        <article class="card" id="raise">
+          <div class="label orange">Crucifer RAISE</div>
+          <h3>Enterprise AI Solutions</h3>
+          <p>Boardroom-level AI systems for CEOs, CFOs, CTOs, COOs, and enterprise buyers focused on measurable transformation.</p>
+          <div class="check">
+            <span>ROI framework</span>
+            <span>Workflow audit CTA</span>
+            <span>Four-person Crucifer Squad model</span>
+          </div>
+        </article>
+
+        <article class="card" id="paws">
+          <div class="label cyan">The PAWS Engine</div>
+          <h3>Research & Development Labs</h3>
+          <p>Serious proprietary R&D language for LMM pipelines, knowledge ingestion, semantic routing, and autonomous systems.</p>
+          <div class="check">
+            <span>Knowledge ingestion architecture</span>
+            <span>Voice formulation</span>
+            <span>R&D roadmap CTA</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap panel raise">
+        <aside class="side">
+          <b>Inside RAISE</b>
+          <a>Overview</a>
+          <a>Enterprise Audit</a>
+          <a>ROI Framework</a>
+          <a>Transformation</a>
+          <a>Case Studies</a>
+          <a>Engagement</a>
+        </aside>
+
+        <div>
+          <div class="kicker">Representative Internal Page Treatment</div>
+          <h2>Intelligence That Delivers Measurable ROI.</h2>
+          <p class="sub">RAISE audits, architects, and accelerates enterprise performance using proprietary AI systems and elite execution frameworks.</p>
+
+          <div class="metrics">
+            <div class="metric"><strong>3.8x</strong><span>Average ROI<br>12–18 Months</span></div>
+            <div class="metric"><strong>62%</strong><span>Process Efficiency<br>Improvement</span></div>
+            <div class="metric"><strong>47%</strong><span>Cost Optimization<br>Achieved</span></div>
+            <div class="metric"><strong>90+</strong><span>Enterprises<br>Transformed</span></div>
+          </div>
+
+          <a class="btn primary">Request Enterprise Audit →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap foot">
+      <div class="foot-grid">
+        <div>
+          <img class="foot-logo" src="logo.svg" alt="Crucifer AI Technologies official logo">
+          <p>We build enterprise intelligence infrastructure that amplifies human potential and secures the future of global organizations.</p>
+          <p>Dubai, United Arab Emirates</p>
+        </div>
+
+        <div>
+          <h4>Ecosystem</h4>
+          <a>Overview</a>
+          <a>How It Works</a>
+          <a>Integrated Flywheel</a>
+          <a>Security & Sovereignty</a>
+        </div>
+
+        <div>
+          <h4>Academy</h4>
+          <a>Programs</a>
+          <a>Faculty</a>
+          <a>Admissions</a>
+          <a>Global Campuses</a>
+        </div>
+
+        <div>
+          <h4>RAISE</h4>
+          <a>Enterprise Audit</a>
+          <a>ROI Framework</a>
+          <a>Transformation</a>
+          <a>Case Studies</a>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <a>Leadership</a>
+          <a>Careers</a>
+          <a>Partners</a>
+          <a>Investors</a>
+        </div>
+      </div>
+
+      <div class="legal">
+        <span>© 2025 Crucifer AI Technologies Global L.L.C. All rights reserved.</span>
+        <span>Built in Dubai. Engineered for the World.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
