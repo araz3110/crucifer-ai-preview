@@ -28,19 +28,18 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    html,
+    body {
+      width: 100%;
       overflow-x: hidden;
     }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
       background:
-        radial-gradient(circle at 10% 0%, #ffffff 0, #f6f8fc 42%, #e8eef6 100%);
+        radial-gradient(circle at 12% 0%, #ffffff 0, #f6f8fc 42%, #e8eef6 100%);
       color: var(--ink);
       line-height: 1.55;
-      overflow-x: hidden;
-      width: 100%;
     }
 
     body::before {
@@ -72,8 +71,8 @@
     .top {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(246, 248, 252, .9);
+      z-index: 30;
+      background: rgba(246, 248, 252, .92);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(201, 214, 227, .78);
     }
@@ -205,99 +204,105 @@
       overflow: hidden;
       background: linear-gradient(145deg, #ffffff, #eef5fb);
       box-shadow: var(--shadow);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
     }
 
     .hero-card::before {
       content: "";
       position: absolute;
-      inset: -30%;
+      inset: -25%;
       background:
-        radial-gradient(circle at 54% 46%, rgba(32, 176, 231, .22), transparent 23%),
-        radial-gradient(circle at 65% 28%, rgba(242, 121, 60, .18), transparent 14%),
-        conic-gradient(from 220deg, rgba(26, 71, 156, .25), rgba(32, 176, 231, .04), rgba(201, 162, 75, .18), rgba(26, 71, 156, .25));
-      animation: spin 18s linear infinite;
+        radial-gradient(circle at 50% 45%, rgba(32, 176, 231, .20), transparent 24%),
+        radial-gradient(circle at 78% 18%, rgba(242, 121, 60, .16), transparent 15%),
+        conic-gradient(from 220deg, rgba(26, 71, 156, .20), rgba(32, 176, 231, .04), rgba(201, 162, 75, .14), rgba(26, 71, 156, .20));
+      opacity: .9;
+      z-index: 0;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .core {
-      position: absolute;
-      inset: 82px;
+    .orbit {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 270px;
       border: 1px solid rgba(26, 71, 156, .22);
-      border-radius: 50%;
+      border-radius: 28px;
       display: grid;
       place-items: center;
       background: rgba(255, 255, 255, .72);
       box-shadow: inset 0 0 50px rgba(26, 71, 156, .08);
     }
 
-    .core::before,
-    .core::after {
+    .orbit::before,
+    .orbit::after {
       content: "";
       position: absolute;
       border-radius: 50%;
-      border: 1px dashed rgba(26, 71, 156, .25);
+      border: 1px dashed rgba(26, 71, 156, .22);
     }
 
-    .core::before {
-      inset: 34px;
-    }
-
-    .core::after {
-      inset: 78px;
-    }
-
-    .core img {
+    .orbit::before {
       width: 230px;
-      max-width: 78%;
+      height: 230px;
+    }
+
+    .orbit::after {
+      width: 150px;
+      height: 150px;
+    }
+
+    .orbit img {
+      width: 220px;
+      max-width: 72%;
       position: relative;
-      z-index: 2;
+      z-index: 3;
       background: #fff;
       border-radius: 16px;
       padding: 8px;
     }
 
+    .node-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .node {
-      position: absolute;
       background: rgba(255, 255, 255, .96);
       border: 1px solid rgba(26, 71, 156, .18);
-      border-radius: 22px;
-      padding: 16px 18px;
-      box-shadow: 0 18px 40px rgba(12, 30, 55, .12);
+      border-radius: 20px;
+      padding: 16px 14px;
+      box-shadow: 0 14px 34px rgba(12, 30, 55, .10);
       font-weight: 900;
-      z-index: 3;
-      max-width: 220px;
+      text-align: center;
+      min-width: 0;
     }
 
     .node small {
       display: block;
       font-family: monospace;
       font-size: 10px;
-      letter-spacing: .14em;
+      letter-spacing: .12em;
       color: var(--muted);
       text-transform: uppercase;
-      margin-top: 2px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
     }
 
-    .n1 {
-      top: 34px;
-      left: 38px;
+    .node.blue {
       color: var(--blue);
     }
 
-    .n2 {
-      right: 28px;
-      top: 208px;
+    .node.orange {
       color: var(--orange);
     }
 
-    .n3 {
-      left: 60px;
-      bottom: 38px;
+    .node.cyan {
       color: #087994;
     }
 
@@ -409,15 +414,15 @@
       margin-bottom: 16px;
     }
 
-    .blue {
+    .blue-text {
       color: var(--blue);
     }
 
-    .orange {
+    .orange-text {
       color: var(--orange);
     }
 
-    .cyan {
+    .cyan-text {
       color: #0983a3;
     }
 
@@ -575,14 +580,6 @@
       .metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .hero-card {
-        min-height: 430px;
-      }
-
-      .core {
-        inset: 60px;
-      }
     }
 
     @media (max-width: 700px) {
@@ -637,8 +634,7 @@
       .hero-card {
         min-height: auto;
         padding: 20px;
-        display: grid;
-        gap: 14px;
+        gap: 16px;
         border-radius: 24px;
       }
 
@@ -646,34 +642,22 @@
         display: none;
       }
 
-      .core {
-        position: relative;
-        inset: auto;
-        height: 190px;
+      .orbit {
+        min-height: 230px;
         border-radius: 24px;
       }
 
-      .core::before,
-      .core::after {
+      .orbit::before,
+      .orbit::after {
         display: none;
       }
 
-      .core img {
-        width: 170px;
-        max-width: 80%;
+      .orbit img {
+        width: 210px;
+        max-width: 84%;
       }
 
-      .node {
-        position: relative;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        width: 100%;
-        max-width: 100%;
-        text-align: center;
-      }
-
+      .node-grid,
       .signal,
       .panel .signal,
       .pillars,
@@ -762,12 +746,15 @@
         </div>
 
         <div class="hero-card">
-          <div class="core">
+          <div class="orbit">
             <img src="logo.svg" alt="Crucifer AI Technologies official logo">
           </div>
-          <div class="node n1">Academy<small>Human Capital Engine</small></div>
-          <div class="node n2">RAISE<small>Enterprise AI Solutions</small></div>
-          <div class="node n3">PAWS Engine<small>Proprietary R&D</small></div>
+
+          <div class="node-grid">
+            <div class="node blue">Academy<small>Human Capital Engine</small></div>
+            <div class="node orange">RAISE<small>Enterprise AI Solutions</small></div>
+            <div class="node cyan">PAWS Engine<small>Proprietary R&D</small></div>
+          </div>
         </div>
       </div>
 
@@ -839,7 +826,7 @@
     <section class="section">
       <div class="wrap pillars">
         <article class="card" id="academy">
-          <div class="label blue">Crucifer Academy</div>
+          <div class="label blue-text">Crucifer Academy</div>
           <h3>Human Mastery Engine</h3>
           <p>Elite, selective, rigorous, and institutional — an academy designed to create serious human capital for an AI-driven future.</p>
           <div class="check">
@@ -850,7 +837,7 @@
         </article>
 
         <article class="card" id="raise">
-          <div class="label orange">Crucifer RAISE</div>
+          <div class="label orange-text">Crucifer RAISE</div>
           <h3>Enterprise AI Solutions</h3>
           <p>Boardroom-level AI systems for CEOs, CFOs, CTOs, COOs, and enterprise buyers focused on measurable transformation.</p>
           <div class="check">
@@ -861,7 +848,7 @@
         </article>
 
         <article class="card" id="paws">
-          <div class="label cyan">The PAWS Engine</div>
+          <div class="label cyan-text">The PAWS Engine</div>
           <h3>Research & Development Labs</h3>
           <p>Serious proprietary R&D language for LMM pipelines, knowledge ingestion, semantic routing, and autonomous systems.</p>
           <div class="check">
