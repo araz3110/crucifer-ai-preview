@@ -30,6 +30,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -39,6 +40,7 @@
       color: var(--ink);
       line-height: 1.55;
       overflow-x: hidden;
+      width: 100%;
     }
 
     body::before {
@@ -61,8 +63,9 @@
     }
 
     .wrap {
+      width: 100%;
       max-width: var(--max);
-      margin: auto;
+      margin: 0 auto;
       padding: 0 28px;
     }
 
@@ -70,13 +73,13 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(246, 248, 252, .88);
+      background: rgba(246, 248, 252, .9);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(201, 214, 227, .78);
     }
 
     .nav {
-      height: 86px;
+      min-height: 86px;
       display: flex;
       align-items: center;
       gap: 28px;
@@ -84,8 +87,10 @@
 
     .logo {
       width: 245px;
+      max-width: 100%;
       height: auto;
       display: block;
+      flex-shrink: 0;
     }
 
     .links {
@@ -138,7 +143,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
       gap: 40px;
       align-items: center;
     }
@@ -161,6 +166,7 @@
       width: 34px;
       height: 1px;
       background: var(--orange);
+      flex-shrink: 0;
     }
 
     h1 {
@@ -213,7 +219,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .core {
@@ -235,11 +243,17 @@
       border: 1px dashed rgba(26, 71, 156, .25);
     }
 
-    .core::before { inset: 34px; }
-    .core::after { inset: 78px; }
+    .core::before {
+      inset: 34px;
+    }
+
+    .core::after {
+      inset: 78px;
+    }
 
     .core img {
       width: 230px;
+      max-width: 78%;
       position: relative;
       z-index: 2;
       background: #fff;
@@ -249,13 +263,14 @@
 
     .node {
       position: absolute;
-      background: rgba(255, 255, 255, .95);
+      background: rgba(255, 255, 255, .96);
       border: 1px solid rgba(26, 71, 156, .18);
       border-radius: 22px;
       padding: 16px 18px;
       box-shadow: 0 18px 40px rgba(12, 30, 55, .12);
       font-weight: 900;
       z-index: 3;
+      max-width: 220px;
     }
 
     .node small {
@@ -268,13 +283,27 @@
       margin-top: 2px;
     }
 
-    .n1 { top: 34px; left: 38px; color: var(--blue); }
-    .n2 { right: 28px; top: 208px; color: var(--orange); }
-    .n3 { left: 60px; bottom: 38px; color: #087994; }
+    .n1 {
+      top: 34px;
+      left: 38px;
+      color: var(--blue);
+    }
+
+    .n2 {
+      right: 28px;
+      top: 208px;
+      color: var(--orange);
+    }
+
+    .n3 {
+      left: 60px;
+      bottom: 38px;
+      color: #087994;
+    }
 
     .signal {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       margin-top: 34px;
     }
@@ -285,6 +314,7 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: 0 12px 28px rgba(12, 30, 55, .06);
+      min-width: 0;
     }
 
     .sig b {
@@ -325,19 +355,20 @@
 
     .matrix {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 24px;
       align-items: stretch;
     }
 
     .panel {
-      background: rgba(255, 255, 255, .9);
+      background: rgba(255, 255, 255, .92);
       border: 1px solid rgba(201, 214, 227, .95);
       border-radius: var(--radius);
       padding: 30px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
+      min-width: 0;
     }
 
     .fly {
@@ -349,11 +380,13 @@
     .fly svg {
       width: 100%;
       max-width: 520px;
+      height: auto;
+      display: block;
     }
 
     .pillars {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -364,6 +397,7 @@
       padding: 26px;
       min-height: 310px;
       box-shadow: 0 16px 44px rgba(12, 30, 55, .08);
+      min-width: 0;
     }
 
     .card .label {
@@ -375,9 +409,17 @@
       margin-bottom: 16px;
     }
 
-    .blue { color: var(--blue); }
-    .orange { color: var(--orange); }
-    .cyan { color: #0983a3; }
+    .blue {
+      color: var(--blue);
+    }
+
+    .orange {
+      color: var(--orange);
+    }
+
+    .cyan {
+      color: #0983a3;
+    }
 
     .card h3 {
       font-size: 25px;
@@ -408,7 +450,7 @@
 
     .raise {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 22px;
     }
 
@@ -440,7 +482,7 @@
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin: 24px 0;
     }
@@ -450,11 +492,13 @@
       border: 1px solid #dce7f1;
       border-radius: 18px;
       padding: 18px;
+      min-width: 0;
     }
 
     .metric strong {
       font-size: 32px;
       color: var(--blue);
+      display: block;
     }
 
     .metric span {
@@ -472,12 +516,13 @@
 
     .foot-grid {
       display: grid;
-      grid-template-columns: 1.2fr repeat(4, 1fr);
+      grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
       gap: 28px;
     }
 
     .foot-logo {
       width: 220px;
+      max-width: 100%;
       background: #fff;
       border-radius: 14px;
       padding: 8px;
@@ -513,8 +558,11 @@
       flex-wrap: wrap;
     }
 
-    @media(max-width:900px) {
-      .links { display: none; }
+    @media (max-width: 980px) {
+      .links {
+        display: none;
+      }
+
       .hero-grid,
       .matrix,
       .raise,
@@ -525,22 +573,160 @@
       .signal,
       .pillars,
       .metrics {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .hero-card { min-height: 430px; }
-      .core { inset: 60px; }
+      .hero-card {
+        min-height: 430px;
+      }
+
+      .core {
+        inset: 60px;
+      }
     }
 
-    @media(max-width:560px) {
-      .signal,
-      .pillars,
-      .metrics {
-        grid-template-columns: 1fr;
+    @media (max-width: 700px) {
+      .wrap {
+        padding: 0 18px;
       }
 
-      .logo { width: 210px; }
-      h1 { font-size: 44px; }
+      .top {
+        position: relative;
+      }
+
+      .nav {
+        min-height: auto;
+        padding: 18px 0;
+        justify-content: center;
+      }
+
+      .logo {
+        width: 260px;
+        max-width: 92vw;
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 34px 0 20px;
+      }
+
+      .hero-grid {
+        gap: 22px;
+      }
+
+      h1 {
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: -.045em;
+      }
+
+      .lead {
+        font-size: 16px;
+        margin: 18px 0 24px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-card {
+        min-height: auto;
+        padding: 20px;
+        display: grid;
+        gap: 14px;
+        border-radius: 24px;
+      }
+
+      .hero-card::before {
+        display: none;
+      }
+
+      .core {
+        position: relative;
+        inset: auto;
+        height: 190px;
+        border-radius: 24px;
+      }
+
+      .core::before,
+      .core::after {
+        display: none;
+      }
+
+      .core img {
+        width: 170px;
+        max-width: 80%;
+      }
+
+      .node {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .signal,
+      .panel .signal,
+      .pillars,
+      .metrics {
+        grid-template-columns: 1fr !important;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .panel {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .fly {
+        min-height: auto;
+      }
+
+      .fly svg {
+        max-width: 100%;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      .side {
+        border-radius: 20px;
+      }
+
+      .foot-logo {
+        width: 210px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .logo {
+        width: 245px;
+      }
     }
   </style>
 </head>
